@@ -9,7 +9,7 @@ hand.
 |---|---|---|---|
 | E0 | Throughput calibration | Budget for the rest | Code ready |
 | E1 | Synthetic world with known entropy and Zipf-distributed facts | Loss floor, rare-fact floor, cost of approaching the floor | Code ready |
-| E2 | Repeated epochs on a fixed slice of FineWeb-Edu | Data ceiling on real text | Not started |
+| E2 | Repeated epochs on a fixed slice of FineWeb-Edu | Data ceiling on real text | Code ready |
 | E3a | In-distribution scaling on a compositional grammar of tunable size K | Structure changes the data exponent | Not started |
 | E3b | SCAN, COGS and Omniglot generalization splits | Out-of-distribution composition | Not started |
 | E4 | Self-training with and without a verifier | No free data | Not started |
@@ -29,6 +29,7 @@ pytest -q tests                   # about 3 minutes on CPU, faster on GPU
 1. `scripts/run_e0.sh` (about 30 minutes). Commit `results/e0/throughput.jsonl`.
 2. `scripts/run_e1.sh` (several days; safe to stop and restart, finished runs are skipped).
    Commit `results/e1/*/{world.json,config.json,metrics.jsonl}` as runs finish.
+3. E2: `pip install datasets tiktoken`, then `python -m experiments.prep_fineweb --train_tokens 2e9`, then `scripts/run_e2.sh`.
 
 Long runs are best inside `tmux` or `nohup` so they survive a closed terminal.
 

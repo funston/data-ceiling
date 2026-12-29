@@ -55,7 +55,7 @@ class JsonlLogger:
 
 def masked_loss(logits: torch.Tensor, targets: torch.Tensor, ignore: int = -100) -> torch.Tensor:
     return F.cross_entropy(
-        logits.float().view(-1, logits.size(-1)), targets.view(-1), ignore_index=ignore
+        logits.float().view(-1, logits.size(-1)), targets.reshape(-1), ignore_index=ignore
     )
 
 
@@ -67,6 +67,11 @@ def train(
     evaluate: Optional[Callable[[GPT, str], dict]] = None,
 ) -> GPT:
     """get_batch(batch_size, device) -> (inputs, targets); targets use -100 for ignored positions."""
+    out_dir = Path(out_dir)
+    if (out_dir / "DONE").exists():
+        raise FileExistsError(f"{out_dir} is a finished run; refusing to overwrite it")
+    if (out_dir / "metrics.jsonl").exists():  # an interrupted run: keep its log, start again
+        (out_dir / "metrics.jsonl").rename(out_dir / f"metrics.interrupted-{int(time.time())}.jsonl")
     torch.manual_seed(cfg.seed)
     device = pick_device()
     model = GPT(model_cfg).to(device)
@@ -108,5 +113,8 @@ def train(
             model.train()
             log.log(step=step, tokens=tokens_seen, flops=6 * n_params * tokens_seen,
                     wall=time.time() - t0, **metrics)
-    torch.save(model.state_dict(), out_dir / "model.pt") if os.environ.get("DC_SAVE_MODEL") else None
+    if os.environ.get("DC_SAVE_MODEL"):
+        torch.save(model.state_dict(), out_dir / "model.pt")
+    (out_dir / "DONE").write_text(json.dumps({"steps": cfg.max_steps, "tokens": tokens_seen,
+                                              "wall_s": time.time() - t0}))
     return model

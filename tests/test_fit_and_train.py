@@ -26,3 +26,11 @@ def test_tiny_training_reduces_loss(tmp_path):
     import json
     rows = [json.loads(l) for l in open(tmp_path / "metrics.jsonl")]
     assert rows[-1]["train_loss"] < rows[0]["train_loss"] - 1.0
+
+
+def test_finished_run_is_not_overwritten(tmp_path):
+    import pytest
+    (tmp_path / "DONE").write_text("{}")
+    mcfg = GPTConfig(vocab_size=10, seq_len=8, **size_preset("tiny"))
+    with pytest.raises(FileExistsError):
+        train(mcfg, TrainConfig(max_steps=1), lambda b, d: None, tmp_path)
