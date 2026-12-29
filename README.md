@@ -29,7 +29,7 @@ pytest -q tests                   # about 3 minutes on CPU, faster on GPU
 1. `scripts/run_e0.sh` (about 30 minutes). Commit `results/e0/throughput.jsonl`.
 2. `scripts/run_e1.sh` (several days; safe to stop and restart, finished runs are skipped).
    Commit `results/e1/*/{world.json,config.json,metrics.jsonl}` as runs finish.
-3. E2: `pip install datasets tiktoken`, then `python -m experiments.prep_fineweb --train_tokens 2e9`, then `scripts/run_e2.sh`.
+3. E2: `pip install datasets tiktoken`, then `python -m experiments.prep_fineweb --train_tokens 1e9`, then `scripts/run_e2.sh`.
 
 Long runs are best inside `tmux` or `nohup` so they survive a closed terminal.
 
