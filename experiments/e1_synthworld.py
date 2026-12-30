@@ -47,7 +47,9 @@ def recall(model, world: World, corpus: Corpus, people: np.ndarray, device: str)
     return out
 
 
-def make_eval(world: World, corpus: Corpus, seq_len: int, n_eval_batches: int = 8, n_probe: int = 2000):
+def select_eval_sets(world: World, corpus: Corpus, seq_len: int, n_eval_batches: int = 8, n_probe: int = 2000):
+    """Held-out loss batches and probe people per frequency bucket. E7 reuses this to probe the
+    same people as E1, so the order of random draws here must not change."""
     rng = np.random.default_rng(1234)
     fresh = [corpus.batch(16, seq_len, rng, "cpu", fresh=True) for _ in range(n_eval_batches)]
     seen = [corpus.batch(16, seq_len, rng, "cpu") for _ in range(n_eval_batches)]
@@ -58,6 +60,11 @@ def make_eval(world: World, corpus: Corpus, seq_len: int, n_eval_batches: int = 
         if len(idx):
             probes[bucket_name(lo, hi)] = rng.choice(idx, min(n_probe, len(idx)), replace=False)
     probes["true_dist"] = world.sample_people(n_probe, rng)
+    return fresh, seen, probes
+
+
+def make_eval(world: World, corpus: Corpus, seq_len: int, n_eval_batches: int = 8, n_probe: int = 2000):
+    fresh, seen, probes = select_eval_sets(world, corpus, seq_len, n_eval_batches, n_probe)
 
     def evaluate(model, device):
         def avg(batches):
