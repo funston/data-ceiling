@@ -10,7 +10,7 @@ hand.
 | E0 | Throughput calibration | Budget for the rest | Code ready |
 | E1 | Synthetic world with known entropy and Zipf-distributed facts | Loss floor, rare-fact floor, cost of approaching the floor | Code ready |
 | E2 | Repeated epochs on a fixed slice of FineWeb-Edu | Data ceiling on real text | Code ready |
-| E3a | In-distribution scaling on a compositional grammar of tunable size K | Structure changes the data exponent | Not started |
+| E3a | In-distribution scaling on a compositional grammar of tunable size K | Structure changes the data exponent | Code ready |
 | E3b | SCAN, COGS and Omniglot generalization splits | Out-of-distribution composition | Not started |
 | E4 | Self-training with and without a verifier | No free data | Not started |
 | E5 | Refit of published fits and the Pythia suite | Knowledge saturates with frequency | Not started |
@@ -30,6 +30,7 @@ pytest -q tests                   # about 3 minutes on CPU, faster on GPU
 2. `scripts/run_e1.sh` (several days; safe to stop and restart, finished runs are skipped).
    Commit `results/e1/*/{world.json,config.json,metrics.jsonl}` as runs finish.
 3. E2: `pip install datasets tiktoken`, then `python -m experiments.prep_fineweb --train_tokens 1e9`, then `scripts/run_e2.sh`.
+4. E3a (after E1 and E2 finish): `scripts/run_e3a.sh`. Each run writes `result.json`; the structured learner's prior is reported in compressed bits (`prior_bits`).
 
 Long runs are best inside `tmux` or `nohup` so they survive a closed terminal.
 
