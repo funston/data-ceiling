@@ -1,0 +1,13 @@
+{
+  "experiment": "e3a",
+  "learner": "structured",
+  "K": "K3",
+  "K_bits": 2492.1553821530915,
+  "D": 500,
+  "D_actual": 500,
+  "seed": 1,
+  "test_acc": 0.795,
+  "val_acc": 0.77,
+  "prior_bits": 31288,
+  "pretraining_tokens": 0
+}

@@ -56,7 +56,7 @@ def prior_bits() -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--learner", choices=["transformer", "structured"], required=True)
+    ap.add_argument("--learner", choices=["transformer", "structured", "active"], required=True)
     ap.add_argument("--K", default="K2", choices=list(G.PRESETS))
     ap.add_argument("--D", type=int, required=True, help="training examples")
     ap.add_argument("--seed", type=int, default=0)
@@ -80,8 +80,12 @@ def main() -> None:
     base = {"experiment": "e3a", "learner": args.learner, "K": args.K, "K_bits": g.description_bits(),
             "D": args.D, "D_actual": len(train_data), "seed": args.seed}
 
-    if args.learner == "structured":
-        sl = G.StructuredLearner(g, seed=args.seed).fit(train_data)
+    if args.learner in ("structured", "active"):
+        if args.learner == "structured":
+            sl = G.StructuredLearner(g, seed=args.seed).fit(train_data)
+        else:  # E6: same prior, but the learner picks its own D inputs
+            sl = G.ActiveStructuredLearner(g, seed=args.seed).fit_active(args.D)
+            base = {**base, "experiment": "e6", "D_actual": len(sl.queries)}
         res = {**base, "test_acc": sl.accuracy(test), "val_acc": sl.accuracy(val), "prior_bits": prior_bits(),
                "pretraining_tokens": 0}
         (out / "result.json").write_text(json.dumps(res, indent=2))

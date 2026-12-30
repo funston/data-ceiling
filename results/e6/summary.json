@@ -1,0 +1,713 @@
+{
+  "K1": {
+    "active": {
+      "curve": [
+        {
+          "D": 5,
+          "D_used_mean": 5.0,
+          "acc_mean": 0.4001666666666666,
+          "acc_min": 0.3025,
+          "acc_max": 0.5845,
+          "n_seeds": 3
+        },
+        {
+          "D": 10,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 20,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 30,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 50,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 100,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 150,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 200,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 300,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 500,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 1000,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 2000,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 3000,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 10000,
+          "D_used_mean": 7.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        }
+      ],
+      "examples_to_95pct_all_seeds": 7.0
+    },
+    "structured": {
+      "curve": [
+        {
+          "D": 5,
+          "D_used_mean": 5.0,
+          "acc_mean": 0.23916666666666667,
+          "acc_min": 0.1265,
+          "acc_max": 0.33,
+          "n_seeds": 3
+        },
+        {
+          "D": 10,
+          "D_used_mean": 10.0,
+          "acc_mean": 0.2921666666666667,
+          "acc_min": 0.2135,
+          "acc_max": 0.3905,
+          "n_seeds": 3
+        },
+        {
+          "D": 20,
+          "D_used_mean": 20.0,
+          "acc_mean": 0.7685,
+          "acc_min": 0.3055,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 30,
+          "D_used_mean": 30.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 50,
+          "D_used_mean": 50.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 100,
+          "D_used_mean": 100.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 150,
+          "D_used_mean": 150.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 200,
+          "D_used_mean": 200.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 300,
+          "D_used_mean": 300.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 500,
+          "D_used_mean": 500.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 1000,
+          "D_used_mean": 1000.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 2000,
+          "D_used_mean": 2000.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 3000,
+          "D_used_mean": 3000.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 10000,
+          "D_used_mean": 10000.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        }
+      ],
+      "examples_to_95pct_all_seeds": 30.0
+    },
+    "ratio_passive_over_active": 4.285714285714286
+  },
+  "K2": {
+    "active": {
+      "curve": [
+        {
+          "D": 5,
+          "D_used_mean": 5.0,
+          "acc_mean": 0.042666666666666665,
+          "acc_min": 0.0405,
+          "acc_max": 0.0465,
+          "n_seeds": 3
+        },
+        {
+          "D": 10,
+          "D_used_mean": 10.0,
+          "acc_mean": 0.136,
+          "acc_min": 0.1295,
+          "acc_max": 0.1435,
+          "n_seeds": 3
+        },
+        {
+          "D": 20,
+          "D_used_mean": 20.0,
+          "acc_mean": 0.3706666666666667,
+          "acc_min": 0.3625,
+          "acc_max": 0.3775,
+          "n_seeds": 3
+        },
+        {
+          "D": 30,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 50,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 100,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 150,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 200,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 300,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 500,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 1000,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 2000,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 3000,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 10000,
+          "D_used_mean": 24.666666666666668,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        }
+      ],
+      "examples_to_95pct_all_seeds": 24.666666666666668
+    },
+    "structured": {
+      "curve": [
+        {
+          "D": 5,
+          "D_used_mean": 5.0,
+          "acc_mean": 0.050166666666666665,
+          "acc_min": 0.022,
+          "acc_max": 0.0765,
+          "n_seeds": 3
+        },
+        {
+          "D": 10,
+          "D_used_mean": 10.0,
+          "acc_mean": 0.149,
+          "acc_min": 0.14,
+          "acc_max": 0.157,
+          "n_seeds": 3
+        },
+        {
+          "D": 20,
+          "D_used_mean": 20.0,
+          "acc_mean": 0.28400000000000003,
+          "acc_min": 0.268,
+          "acc_max": 0.304,
+          "n_seeds": 3
+        },
+        {
+          "D": 30,
+          "D_used_mean": 30.0,
+          "acc_mean": 0.43083333333333335,
+          "acc_min": 0.345,
+          "acc_max": 0.5185,
+          "n_seeds": 3
+        },
+        {
+          "D": 50,
+          "D_used_mean": 50.0,
+          "acc_mean": 0.7286666666666667,
+          "acc_min": 0.7095,
+          "acc_max": 0.755,
+          "n_seeds": 3
+        },
+        {
+          "D": 100,
+          "D_used_mean": 100.0,
+          "acc_mean": 0.9858333333333333,
+          "acc_min": 0.9575,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 150,
+          "D_used_mean": 150.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 200,
+          "D_used_mean": 200.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 300,
+          "D_used_mean": 300.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 500,
+          "D_used_mean": 500.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 1000,
+          "D_used_mean": 1000.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 2000,
+          "D_used_mean": 2000.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 3000,
+          "D_used_mean": 3000.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 10000,
+          "D_used_mean": 10000.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        }
+      ],
+      "examples_to_95pct_all_seeds": 100.0
+    },
+    "ratio_passive_over_active": 4.0540540540540535
+  },
+  "K3": {
+    "active": {
+      "curve": [
+        {
+          "D": 5,
+          "D_used_mean": 5.0,
+          "acc_mean": 0.0045,
+          "acc_min": 0.003,
+          "acc_max": 0.006,
+          "n_seeds": 3
+        },
+        {
+          "D": 10,
+          "D_used_mean": 10.0,
+          "acc_mean": 0.016666666666666666,
+          "acc_min": 0.0135,
+          "acc_max": 0.021,
+          "n_seeds": 3
+        },
+        {
+          "D": 20,
+          "D_used_mean": 20.0,
+          "acc_mean": 0.03883333333333334,
+          "acc_min": 0.0345,
+          "acc_max": 0.0435,
+          "n_seeds": 3
+        },
+        {
+          "D": 30,
+          "D_used_mean": 30.0,
+          "acc_mean": 0.058166666666666665,
+          "acc_min": 0.0515,
+          "acc_max": 0.064,
+          "n_seeds": 3
+        },
+        {
+          "D": 50,
+          "D_used_mean": 50.0,
+          "acc_mean": 0.10466666666666667,
+          "acc_min": 0.0985,
+          "acc_max": 0.1085,
+          "n_seeds": 3
+        },
+        {
+          "D": 100,
+          "D_used_mean": 100.0,
+          "acc_mean": 0.24033333333333332,
+          "acc_min": 0.2355,
+          "acc_max": 0.249,
+          "n_seeds": 3
+        },
+        {
+          "D": 150,
+          "D_used_mean": 150.0,
+          "acc_mean": 0.39716666666666667,
+          "acc_min": 0.3955,
+          "acc_max": 0.4005,
+          "n_seeds": 3
+        },
+        {
+          "D": 200,
+          "D_used_mean": 157.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 300,
+          "D_used_mean": 157.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 500,
+          "D_used_mean": 157.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 1000,
+          "D_used_mean": 157.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 2000,
+          "D_used_mean": 157.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 3000,
+          "D_used_mean": 157.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 10000,
+          "D_used_mean": 157.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        }
+      ],
+      "examples_to_95pct_all_seeds": 157.0
+    },
+    "structured": {
+      "curve": [
+        {
+          "D": 5,
+          "D_used_mean": 5.0,
+          "acc_mean": 0.003999999999999999,
+          "acc_min": 0.0015,
+          "acc_max": 0.006,
+          "n_seeds": 3
+        },
+        {
+          "D": 10,
+          "D_used_mean": 10.0,
+          "acc_mean": 0.012166666666666666,
+          "acc_min": 0.01,
+          "acc_max": 0.0155,
+          "n_seeds": 3
+        },
+        {
+          "D": 20,
+          "D_used_mean": 20.0,
+          "acc_mean": 0.03383333333333333,
+          "acc_min": 0.0275,
+          "acc_max": 0.038,
+          "n_seeds": 3
+        },
+        {
+          "D": 30,
+          "D_used_mean": 30.0,
+          "acc_mean": 0.04816666666666667,
+          "acc_min": 0.041,
+          "acc_max": 0.0585,
+          "n_seeds": 3
+        },
+        {
+          "D": 50,
+          "D_used_mean": 50.0,
+          "acc_mean": 0.09216666666666667,
+          "acc_min": 0.078,
+          "acc_max": 0.1075,
+          "n_seeds": 3
+        },
+        {
+          "D": 100,
+          "D_used_mean": 100.0,
+          "acc_mean": 0.17633333333333331,
+          "acc_min": 0.166,
+          "acc_max": 0.191,
+          "n_seeds": 3
+        },
+        {
+          "D": 150,
+          "D_used_mean": 150.0,
+          "acc_mean": 0.2796666666666667,
+          "acc_min": 0.2525,
+          "acc_max": 0.3085,
+          "n_seeds": 3
+        },
+        {
+          "D": 200,
+          "D_used_mean": 200.0,
+          "acc_mean": 0.40266666666666673,
+          "acc_min": 0.3775,
+          "acc_max": 0.4425,
+          "n_seeds": 3
+        },
+        {
+          "D": 300,
+          "D_used_mean": 300.0,
+          "acc_mean": 0.5631666666666667,
+          "acc_min": 0.5285,
+          "acc_max": 0.607,
+          "n_seeds": 3
+        },
+        {
+          "D": 500,
+          "D_used_mean": 500.0,
+          "acc_mean": 0.8113333333333334,
+          "acc_min": 0.795,
+          "acc_max": 0.843,
+          "n_seeds": 3
+        },
+        {
+          "D": 1000,
+          "D_used_mean": 1000.0,
+          "acc_mean": 0.9758333333333332,
+          "acc_min": 0.965,
+          "acc_max": 0.989,
+          "n_seeds": 3
+        },
+        {
+          "D": 2000,
+          "D_used_mean": 2000.0,
+          "acc_mean": 0.999,
+          "acc_min": 0.997,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 3000,
+          "D_used_mean": 3000.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        },
+        {
+          "D": 10000,
+          "D_used_mean": 10000.0,
+          "acc_mean": 1.0,
+          "acc_min": 1.0,
+          "acc_max": 1.0,
+          "n_seeds": 3
+        }
+      ],
+      "examples_to_95pct_all_seeds": 1000.0
+    },
+    "ratio_passive_over_active": 6.369426751592357
+  }
+}

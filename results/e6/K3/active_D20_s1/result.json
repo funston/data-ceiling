@@ -1,0 +1,13 @@
+{
+  "experiment": "e6",
+  "learner": "active",
+  "K": "K3",
+  "K_bits": 2492.1553821530915,
+  "D": 20,
+  "D_actual": 20,
+  "seed": 1,
+  "test_acc": 0.0435,
+  "val_acc": 0.04,
+  "prior_bits": 31288,
+  "pretraining_tokens": 0
+}

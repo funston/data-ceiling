@@ -120,7 +120,7 @@ class StructuredLearner:
     def __init__(self, g: Grammar, seed: int = 0):
         self.g, self.rng = g, np.random.default_rng(seed)
 
-    def fit(self, data, rounds: int = 3) -> "StructuredLearner":
+    def fit(self, data, rounds: int = 5) -> "StructuredLearner":
         g = self.g
         co = {w: {} for w in g.prim_ids}
         seen = {w: 0 for w in g.prim_ids}
@@ -147,15 +147,20 @@ class StructuredLearner:
         return self
 
     def _best(self, data, w, names, kind):
+        ops = set(self.g.un_ids) | set(self.g.bin_ids)
         rel = [(x, y) for x, y in data if w in x]
+        alone = [(x, y) for x, y in rel if not (set(x) & ops) - {w}]
+        every = rel
+        rel = alone or rel  # rank by examples where w is the only operator word, break ties on all
         if not rel:
             return getattr(self, kind)[w]
         scores = []
         for name in names:
             h = dict(getattr(self, kind)); h[w] = name
             un, bi = (h, self.bi) if kind == "un" else (self.un, h)
-            scores.append(sum(self._eval(x, un, bi) == list(y) for x, y in rel))
-        return names[int(np.argmax(scores))]
+            scores.append((sum(self._eval(x, un, bi) == list(y) for x, y in rel),
+                           sum(self._eval(x, un, bi) == list(y) for x, y in every)))
+        return names[max(range(len(names)), key=lambda k: scores[k])]
 
     def _eval(self, x, un, bi):
         return self.g.evaluate(list(x), self.lexicon, un, bi)
@@ -165,3 +170,101 @@ class StructuredLearner:
 
     def accuracy(self, data) -> float:
         return float(np.mean([self.predict(x) == list(y) for x, y in data]))
+
+
+class ActiveStructuredLearner(StructuredLearner):
+    """Same prior as StructuredLearner, but it chooses its own inputs and asks for their outputs.
+
+    E6 compares it with the passive learner at equal numbers of examples. Strategy: ask two
+    primitives alone; identify a binary operator from inputs built of known primitives; then
+    learn the remaining primitives two per question through that operator; then pin down each
+    operator word by asking the pool input whose outputs differ most across its remaining
+    meanings, discarding meanings that disagree with the answer (version-space halving).
+    """
+
+    def fit_active(self, budget: int, pool_draws: int = 3000) -> "ActiveStructuredLearner":
+        g, rng = self.g, self.rng
+        self.queries, self.lexicon = [], {}
+        self.cand = {**{w: list(UNARY_NAMES) for w in g.un_ids}, **{w: list(BINARY_NAMES) for w in g.bin_ids}}
+        unknown = [int(w) for w in rng.permutation(g.prim_ids)]
+
+        def room():
+            return len(self.queries) < budget
+
+        def ask(x):
+            y = g.evaluate(list(x))
+            self.queries.append((tuple(x), tuple(y)))
+            return y
+
+        for _ in range(2):
+            if room() and unknown:
+                w = unknown.pop()
+                self.lexicon[w] = ask([w])[0]
+        for w in g.bin_ids:
+            self._resolve(w, ask, room, pool_draws)
+            if len(self.cand[w]) and self._pairs_readable(w):
+                break
+        reader = next((w for w in g.bin_ids if self._pairs_readable(w)), None)
+        while room() and unknown:
+            if reader is not None and len(unknown) >= 2:
+                a, b = unknown.pop(), unknown.pop()
+                y = ask([a, reader, b])
+                order = self._singleton_order(reader)
+                self.lexicon[a], self.lexicon[b] = y[order.index("a")], y[order.index("b")]
+            else:
+                w = unknown.pop()
+                self.lexicon[w] = ask([w])[0]
+        progress = True
+        while progress and room():
+            progress = False
+            for w in sorted(self.cand, key=lambda v: -len(self.cand[v])):
+                if len(self.cand[w]) > 1 and room():
+                    progress |= self._resolve(w, ask, room, pool_draws)
+        self.un = {w: self.cand[w][0] for w in g.un_ids}
+        self.bi = {w: self.cand[w][0] for w in g.bin_ids}
+        return self
+
+    def _meanings(self, assign: dict):
+        """Operator meanings with `assign` overriding the first remaining candidate of each word."""
+        un = {k: assign.get(k, self.cand[k][0]) for k in self.g.un_ids}
+        bi = {k: assign.get(k, self.cand[k][0]) for k in self.g.bin_ids}
+        return un, bi
+
+    def _singleton_order(self, w):
+        return BINARY[self.cand[w][0]](["a"], ["b"])
+
+    def _pairs_readable(self, w):
+        """True if every remaining meaning of w places two single symbols the same way."""
+        return len({tuple(BINARY[n](["a"], ["b"])) for n in self.cand[w]}) == 1
+
+    def _resolve(self, w, ask, room, pool_draws, max_open: int = 2) -> bool:
+        """Ask one question that best splits the remaining meanings of w (and of at most one other
+        unresolved word in the same input), then keep only meanings consistent with the answer.
+        Returns True if it asked."""
+        import itertools
+        g = self.g
+        if len(self.cand[w]) < 2 or not room():
+            return False
+        best, best_key = None, (1, 0)
+        known = list(self.lexicon)
+        for _ in range(pool_draws):
+            # Sample an input's shape from the grammar, then fill it with primitives already known.
+            x = [int(self.rng.choice(known)) if t in g.prim_ids else t for t in g.sample_input(self.rng)]
+            if w not in x:
+                continue
+            open_ops = sorted({t for t in x if t in self.cand and len(self.cand[t]) > 1})
+            if len(open_ops) > max_open:
+                continue
+            combos = list(itertools.product(*[self.cand[t] for t in open_ops]))
+            outs = {tuple(g.evaluate(x, self.lexicon, *self._meanings(dict(zip(open_ops, c))))) for c in combos}
+            key = (len(outs), -len(open_ops))  # most distinct answers, then fewest unknown words
+            if key > best_key:
+                best, best_key, best_ops, best_combos = x, key, open_ops, combos
+        if best is None:
+            return False
+        y = ask(best)
+        ok = [c for c in best_combos if g.evaluate(best, self.lexicon, *self._meanings(dict(zip(best_ops, c)))) == y]
+        for k, t in enumerate(best_ops):
+            keep = [n for n in self.cand[t] if any(c[k] == n for c in ok)]
+            self.cand[t] = keep or self.cand[t]
+        return True

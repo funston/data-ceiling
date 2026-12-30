@@ -30,3 +30,12 @@ def test_dataset_excludes_held_out_inputs():
     g = G.Grammar(G.PRESETS["K2"])
     held = {x for x, _ in g.dataset(500, seed=9)}
     assert not held & {x for x, _ in g.dataset(500, seed=3, exclude=held)}
+
+
+def test_active_learner_needs_fewer_examples_than_passive():
+    g = G.Grammar(G.PRESETS["K2"])
+    test = g.dataset(500, seed=2)
+    active = G.ActiveStructuredLearner(g, seed=0).fit_active(budget=80)
+    passive = G.StructuredLearner(g, seed=0).fit(g.dataset(80, seed=1))
+    assert len(active.queries) <= 80
+    assert active.accuracy(test) > passive.accuracy(test)

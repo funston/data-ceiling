@@ -14,6 +14,7 @@ hand.
 | E3b | SCAN, COGS and Omniglot generalization splits | Out-of-distribution composition | Not started |
 | E4 | Self-training with and without a verifier | No free data | Not started |
 | E5 | Refit of published fits and the Pythia suite | Knowledge saturates with frequency | Not started |
+| E6 | Active vs passive examples on the E3a grammars, prior held fixed | Choosing your data changes the data curve | Code ready (CPU) |
 
 ## Setup on the DGX Spark
 
@@ -31,6 +32,7 @@ pytest -q tests                   # about 3 minutes on CPU, faster on GPU
    Commit `results/e1/*/{world.json,config.json,metrics.jsonl}` as runs finish.
 3. E2: `pip install datasets tiktoken`, then `python -m experiments.prep_fineweb --train_tokens 1e9`, then `scripts/run_e2.sh`.
 4. E3a (after E1 and E2 finish): `scripts/run_e3a.sh`. Each run writes `result.json`; the structured learner's prior is reported in compressed bits (`prior_bits`).
+5. E6 (CPU only, minutes): `scripts/run_e6.sh`.
 
 Long runs are best inside `tmux` or `nohup` so they survive a closed terminal.
 
