@@ -1,0 +1,31 @@
+{
+  "model": {
+    "vocab_size": 2610,
+    "seq_len": 256,
+    "n_layer": 10,
+    "n_head": 12,
+    "d_model": 768,
+    "dropout": 0.0
+  },
+  "train": {
+    "batch_size": 64,
+    "lr": 0.001,
+    "min_lr_frac": 0.1,
+    "warmup_steps": 200,
+    "weight_decay": 0.1,
+    "max_steps": 61274,
+    "eval_every": 6127,
+    "grad_clip": 1.0,
+    "dtype": "bf16",
+    "compile": true,
+    "seed": 0,
+    "extra": {
+      "experiment": "e1",
+      "size": "70M",
+      "corpus_tokens": 1000000000.0
+    }
+  },
+  "non_embedding_params": 70811136,
+  "device": "cuda",
+  "torch": "2.16.0+cu132"
+}

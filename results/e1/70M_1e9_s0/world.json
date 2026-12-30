@@ -1,0 +1,11 @@
+{
+  "vocab_size": 2610,
+  "doc_len": 64,
+  "true_entropy_per_token": 0.5652135276700578,
+  "corpus_floor_per_token": 0.5653314323762542,
+  "once_seen_fraction": 0.000204416,
+  "unseen_mass": 0.00020339070572061624,
+  "n_docs": 15625000,
+  "corpus_tokens": 1000000000,
+  "people_seen": 99165
+}
