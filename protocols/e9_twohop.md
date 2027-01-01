@@ -6,7 +6,7 @@ a new version of this file is committed and both results are reported.
 ## Question
 
 Section 10 of the paper proposes language, memory and reasoning as separate parts. E7 showed
-that a fact store recalls every fact seen once, where weights recall 3 to 6% of them. E9 asks
+that a fact store recalls every fact seen once, where weights recall 1.3% to 9.7% of them, depending on model size (E1, 100M-token corpus, 3M to 150M parameters). E9 asks
 the next question. When answering needs two facts that no single sentence joins, does the
 separated system still answer held-out people, and from how few training questions? Is it
 cheaper in bits than a network trained on the same data?
