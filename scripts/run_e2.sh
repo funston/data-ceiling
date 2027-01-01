@@ -3,6 +3,7 @@
 # First: pip install datasets tiktoken && python -m experiments.prep_fineweb --train_tokens 1e9
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python -m experiments.prep_fineweb --check || { echo "FineWeb data incomplete: run python -m experiments.prep_fineweb --train_tokens 1e9"; exit 1; }
 TOTAL=1e9  # cut from 2e9 after E0: about 2 days for both sizes on one Spark
 for size in 30M 70M; do
   for R in 1 2 4 8 16 40; do

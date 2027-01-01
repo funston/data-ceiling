@@ -60,6 +60,10 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
+    from experiments.prep_fineweb import check
+    problems = check(Path(args.data))
+    if problems:
+        raise SystemExit("prepared data incomplete, rerun experiments.prep_fineweb: " + "; ".join(problems))
     train_all = np.memmap(Path(args.data) / "train.bin", dtype=np.uint16, mode="r")
     val = np.memmap(Path(args.data) / "val.bin", dtype=np.uint16, mode="r")
     if int(args.unique) > len(train_all):
