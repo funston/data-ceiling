@@ -1,0 +1,39 @@
+{
+  "experiment": "e9",
+  "corpus_tokens": 100000000,
+  "n_q": 10,
+  "seed": 0,
+  "probe_counts": {
+    "heldout_0": 2000,
+    "heldout_1": 2000,
+    "heldout_2-3": 2000,
+    "heldout_4-7": 2000,
+    "heldout_8+": 2000,
+    "train": 10
+  },
+  "arm": "store",
+  "build_s": 112.3741705417633,
+  "prior_bits": 8880,
+  "store_entries": 346692,
+  "store_bits": 18023184,
+  "rule": [
+    808,
+    2610
+  ],
+  "rule_support": 10,
+  "rule_predictions": 10,
+  "rule_confidence": 0.6666666666666666,
+  "rule_is_employer_then_hq": true,
+  "acc_heldout_0": 0.0,
+  "answered_heldout_0": 0.0,
+  "acc_heldout_1": 1.0,
+  "answered_heldout_1": 1.0,
+  "acc_heldout_2-3": 1.0,
+  "answered_heldout_2-3": 1.0,
+  "acc_heldout_4-7": 1.0,
+  "answered_heldout_4-7": 1.0,
+  "acc_heldout_8+": 1.0,
+  "answered_heldout_8+": 1.0,
+  "acc_train": 1.0,
+  "answered_train": 1.0
+}

@@ -16,6 +16,7 @@ hand.
 | E5 | Refit of published fits and the Pythia suite | Knowledge saturates with frequency | Not started |
 | E7 | Fact store and retrieval vs more data, on E1's world | Memory, not more data, lifts rare-fact recall | Code ready; store arm done |
 | E6 | Active vs passive examples on the E3a grammars, prior held fixed | Choosing your data changes the data curve | Code ready (CPU) |
+| E9 | Separated parts (store + mined rule) vs one network on two-fact questions | Section 10: separation composes with less data and fewer bits | Code ready; protocol in `protocols/e9_twohop.md` |
 
 ## Setup on the DGX Spark
 
@@ -35,6 +36,7 @@ pytest -q tests                   # about 3 minutes on CPU, faster on GPU
 4. E3a (after E1 and E2 finish): `scripts/run_e3a.sh`. Each run writes `result.json`; the structured learner's prior is reported in compressed bits (`prior_bits`).
 5. E6 (CPU only, minutes): `scripts/run_e6.sh`.
 6. E7: `nohup scripts/run_e7.sh --after-e2 > e7.log 2>&1 &` waits for E2 to finish, then runs (about 4 GPU hours).
+7. E9: `scripts/run_e9.sh` (store arm on CPU in minutes, then 18 transformer runs of 4 to 12 minutes each). `--store-only` or `--transformers-only` runs one half.
 
 Long runs are best inside `tmux` or `nohup` so they survive a closed terminal.
 
